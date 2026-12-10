@@ -7,31 +7,24 @@
     <RootNamespace>NutrientPasteSoup</RootNamespace>
     <OutputPath>../../Assemblies/</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <!-- Override these properties for non-standard installs or reference locations. -->
-    <ReferencesPath Condition="'$(ReferencesPath)' == ''">$(MSBuildThisFileDirectory)..\..\References</ReferencesPath>
-    <RimWorldManagedPath Condition="'$(RimWorldManagedPath)' == ''">$(ReferencesPath)</RimWorldManagedPath>
-    <PipeSystemPath Condition="'$(PipeSystemPath)' == ''">$(ReferencesPath)\PipeSystem.dll</PipeSystemPath>
-    <VefPath Condition="'$(VefPath)' == ''">$(ReferencesPath)\VEF.dll</VefPath>
+
+    <!-- RimWorld 1.7 keeps Assembly-CSharp.dll in the game root. -->
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\..</RimWorldDir>
+    <HarmonyAssemblyPath Condition="'$(HarmonyAssemblyPath)' == ''">$(RimWorldDir)\Mods\nutrient-paste-soup\1.7\References\0Harmony.dll</HarmonyAssemblyPath>
+    <PipeSystemPath Condition="'$(PipeSystemPath)' == ''">$(RimWorldDir)\Mods\nutrient-paste-soup\1.7\References\PipeSystem.dll</PipeSystemPath>
   </PropertyGroup>
+
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
-      <HintPath>$(RimWorldManagedPath)\Assembly-CSharp.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>$(RimWorldManagedPath)\UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>$(RimWorldDir)\Assembly-CSharp.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="0Harmony">
-      <HintPath>$(RimWorldManagedPath)\0Harmony.dll</HintPath>
+      <HintPath>$(HarmonyAssemblyPath)</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="PipeSystem">
       <HintPath>$(PipeSystemPath)</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="VEF">
-      <HintPath>$(VefPath)</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
