@@ -24,7 +24,6 @@
     <statBases>
       <Mass>20</Mass><WorkToBuild>1200</WorkToBuild><MaxHitPoints>180</MaxHitPoints><Flammability>0.5</Flammability>
     </statBases>
-    <thingCategories><li>BuildingsProduction</li></thingCategories>
     <designationCategory>Production</designationCategory>
     <pathCost>50</pathCost>
     <hasInteractionCell>true</hasInteractionCell>
