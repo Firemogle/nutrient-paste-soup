@@ -14,6 +14,6 @@
     <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldManagedPath)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(RimWorldManagedPath)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(RimWorldManagedPath)\0Harmony.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="PipeSystem"><HintPath>$(RimWorldModsPath)\VanillaExpandedFramework\1.7\Assemblies\PipeSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PipeSystem"><HintPath>$(RimWorldModsPath)\1854607105\1.7\Assemblies\PipeSystem.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>
