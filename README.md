@@ -36,9 +36,9 @@ Recipe work amounts inherit the same vanilla/VCE recipe bases used by the corres
 
 ## Build
 
-Open 1.7/Source/NutrientPasteSoup/NutrientPasteSoup.csproj in Visual Studio or build with MSBuild. If RimWorld or Workshop is installed elsewhere, set RimWorldManagedPath and RimWorldModsPath.
+Open `1.7/Source/NutrientPasteSoup/NutrientPasteSoup.csproj` in Visual Studio or build with MSBuild. Before building, populate `1.7/References` with the RimWorld 1.7 and mod dependency assemblies listed in `1.7/References/README.md`. These references are not committed because the game and mod assemblies are version-specific.
 
-The project references Assembly-CSharp.dll, UnityEngine.CoreModule.dll, 0Harmony.dll, and VNPE's framework PipeSystem.dll. The compiled assembly is written to 1.7/Assemblies.
+The project now follows BioDeathrest's relative-reference-folder approach rather than assuming a particular Steam installation path. The compiled assembly is written to `1.7/Assemblies/NutrientPasteSoup.dll`.
 
 ## Artwork
 

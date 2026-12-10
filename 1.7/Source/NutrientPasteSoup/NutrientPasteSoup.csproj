@@ -5,15 +5,34 @@
     <Nullable>disable</Nullable>
     <AssemblyName>NutrientPasteSoup</AssemblyName>
     <RootNamespace>NutrientPasteSoup</RootNamespace>
-    <OutputPath>../Assemblies/</OutputPath>
+    <OutputPath>../../Assemblies/</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <RimWorldManagedPath Condition="'$(RimWorldManagedPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed</RimWorldManagedPath>
-    <RimWorldModsPath Condition="'$(RimWorldModsPath)' == ''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100</RimWorldModsPath>
+    <!-- Override these properties for non-standard installs or reference locations. -->
+    <ReferencesPath Condition="'$(ReferencesPath)' == ''">$(MSBuildThisFileDirectory)..\..\References</ReferencesPath>
+    <RimWorldManagedPath Condition="'$(RimWorldManagedPath)' == ''">$(ReferencesPath)</RimWorldManagedPath>
+    <PipeSystemPath Condition="'$(PipeSystemPath)' == ''">$(ReferencesPath)\PipeSystem.dll</PipeSystemPath>
+    <VefPath Condition="'$(VefPath)' == ''">$(ReferencesPath)\VEF.dll</VefPath>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldManagedPath)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.CoreModule"><HintPath>$(RimWorldManagedPath)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="0Harmony"><HintPath>$(RimWorldManagedPath)\0Harmony.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="PipeSystem"><HintPath>$(RimWorldModsPath)\1854607105\1.7\Assemblies\PipeSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldManagedPath)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(RimWorldManagedPath)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(RimWorldManagedPath)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PipeSystem">
+      <HintPath>$(PipeSystemPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VEF">
+      <HintPath>$(VefPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 </Project>
