@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef ParentName="CookMealBase">
+    <defName>NPS_PrepareSimpleSoup</defName>
+    <label>prepare simple soup (nutrient paste)</label>
+    <description>Prepare simple uncooked soup using 8 units of nutrient paste from the connected pipe network.</description>
+    <jobString>Preparing simple soup.</jobString><workSpeedStat>CookSpeed</workSpeedStat><effectWorking>Cook</effectWorking><soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients><recipeUsers><li>NPS_NutrientPasteSoupTable</li></recipeUsers>
+    <ingredients Inherit="False"/>
+    <products><VCE_UncookedSoupSimple>1</VCE_UncookedSoupSimple></products>
+    <researchPrerequisite><li>VCE_SoupCooking</li></researchPrerequisite>
+  </RecipeDef>
+  <RecipeDef ParentName="CookMealBase">
+    <defName>NPS_PrepareFineSoup</defName>
+    <label>prepare fine soup (nutrient paste)</label>
+    <description>Prepare fine uncooked soup using 12 units of nutrient paste from the connected pipe network.</description>
+    <jobString>Preparing fine soup.</jobString><workSpeedStat>CookSpeed</workSpeedStat><effectWorking>Cook</effectWorking><soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients><recipeUsers><li>NPS_NutrientPasteSoupTable</li></recipeUsers>
+    <ingredients Inherit="False"/>
+    <products><VCE_UncookedSoupFine>1</VCE_UncookedSoupFine></products>
+    <skillRequirements><Cooking>6</Cooking></skillRequirements>
+    <researchPrerequisite><li>VCE_SoupCooking</li></researchPrerequisite>
+  </RecipeDef>
+  <RecipeDef ParentName="CookMealBase">
+    <defName>NPS_PrepareLavishSoup</defName>
+    <label>prepare lavish soup (nutrient paste)</label>
+    <description>Prepare lavish uncooked soup using 15 units of nutrient paste from the connected pipe network.</description>
+    <jobString>Preparing lavish soup.</jobString><workSpeedStat>CookSpeed</workSpeedStat><effectWorking>Cook</effectWorking><soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients><recipeUsers><li>NPS_NutrientPasteSoupTable</li></recipeUsers>
+    <ingredients Inherit="False"/>
+    <products><VCE_UncookedSoupLavish>1</VCE_UncookedSoupLavish></products>
+    <skillRequirements><Cooking>8</Cooking></skillRequirements>
+    <researchPrerequisite><li>VCE_SoupCooking</li></researchPrerequisite>
+  </RecipeDef>
+  <RecipeDef ParentName="VCE_CookGourmetMealBase">
+    <defName>NPS_PrepareGourmetSoup</defName>
+    <label>prepare gourmet soup (nutrient paste)</label>
+    <description>Prepare gourmet uncooked soup using 20 units of nutrient paste and 7 VCE condiments.</description>
+    <jobString>Preparing gourmet soup.</jobString><workSpeedStat>CookSpeed</workSpeedStat><effectWorking>Cook</effectWorking><soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>false</allowMixingIngredients>
+    <ingredientValueGetterClass>VEF.Cooking.IngredientValueGetter_NutritionWithExtraIngredient</ingredientValueGetterClass>
+    <recipeUsers><li>NPS_NutrientPasteSoupTable</li></recipeUsers>
+    <ingredients Inherit="False">
+      <li><filter><categories><li>VCE_Condiments</li></categories></filter><count>7</count></li>
+    </ingredients>
+    <products><VCE_UncookedSoupGourmet>1</VCE_UncookedSoupGourmet></products>
+    <skillRequirements><Cooking>10</Cooking></skillRequirements>
+    <researchPrerequisite><li>VCE_SoupCooking</li></researchPrerequisite>
+  </RecipeDef>
+</Defs>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Nutrient Paste Soup</name>
+  <author>Firemogle</author>
+  <packageId>Firemogle.NutrientPasteSoup</packageId>
+  <description>Adds a two-tile kitchen workstation that draws nutrient paste from the VNPE pipe network to prepare Vanilla Cooking Expanded uncooked soups.</description>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName></li>
+    <li><packageId>OskarPotocki.VanillaFactionsExpanded.Core</packageId><displayName>Vanilla Expanded Framework</displayName></li>
+    <li><packageId>VanillaExpanded.VCookE</packageId><displayName>Vanilla Cooking Expanded</displayName></li>
+    <li><packageId>VanillaExpanded.VNutrientE</packageId><displayName>Vanilla Nutrient Paste Expanded</displayName></li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+    <li>VanillaExpanded.VNutrientE</li>
+    <li>VanillaExpanded.VCookE</li>
+  </loadAfter>
+</ModMetaData>
