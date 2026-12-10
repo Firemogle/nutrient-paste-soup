@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BenchBase">
+    <defName>NPS_NutrientPasteSoupTable</defName>
+    <label>nutrient paste soup station</label>
+    <description>A compact soup-preparation station with a nutrient-paste tap and a small counter. It draws paste directly from a connected nutrient paste pipe network.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>Things/Building/NutrientPasteSoupTable</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,1.2)</drawSize>
+      <shaderType>CutoutComplex</shaderType>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL><cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL><cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <costList><Steel>50</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>true</rotatable>
+    <size>(2,1)</size>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <statBases>
+      <Mass>20</Mass><WorkToBuild>1200</WorkToBuild><MaxHitPoints>180</MaxHitPoints><Flammability>0.5</Flammability>
+    </statBases>
+    <thingCategories><li>BuildingsProduction</li></thingCategories>
+    <designationCategory>Production</designationCategory>
+    <pathCost>50</pathCost>
+    <hasInteractionCell>true</hasInteractionCell>
+    <!-- The +X component selects the counter end of the 2x1 footprint. -->
+    <interactionCellOffset>(1,0,-1)</interactionCellOffset>
+    <interactionCellIcon>DiningChair</interactionCellIcon>
+    <surfaceType>Item</surfaceType>
+    <inspectorTabs><li>ITab_Bills</li></inspectorTabs>
+    <building>
+      <isMealSource>true</isMealSource>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <buildingTags><li>Production</li></buildingTags>
+      <workTableRoomRole>Kitchen</workTableRoomRole>
+      <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+    </building>
+    <comps>
+      <li Class="PipeSystem.CompProperties_Resource"><pipeNet>VNPE_NutrientPasteNet</pipeNet></li>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass><basePowerConsumption>100</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_AffectedByFacilities"><linkableFacilities><li>ToolCabinet</li></linkableFacilities></li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+      <li>PlaceWorker_ReportWorkSpeedPenalties</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <researchPrerequisites><li>NutrientPaste</li><li>VCE_SoupCooking</li></researchPrerequisites>
+  </ThingDef>
+</Defs>
