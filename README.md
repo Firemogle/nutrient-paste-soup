@@ -40,6 +40,10 @@ Open 1.7/Source/NutrientPasteSoup/NutrientPasteSoup.csproj in Visual Studio or b
 
 The project references Assembly-CSharp.dll, UnityEngine.CoreModule.dll, 0Harmony.dll, and VNPE's framework PipeSystem.dll. The compiled assembly is written to 1.7/Assemblies.
 
+## Artwork
+
+Four transparent directional textures are included under 1.7/Textures/Things/Building. The tap and counter swap sides in the directional variants to preserve the asymmetric workstation layout when rotated. The sprites are intentionally compact and should be visually checked in-game at normal zoom.
+
 ## Testing checklist
 
 1. Confirm the station connects to a VNPE nutrient-paste network and reports its stored amount.
@@ -51,7 +55,3 @@ The project references Assembly-CSharp.dll, UnityEngine.CoreModule.dll, 0Harmony
 7. Confirm VNPE ingredient provenance is present on uncooked soup and transfers through the VCE electric pot to cooked soup.
 8. Confirm kitchen room-role and cleanliness effects, plus the 0.8 work-speed penalty outside a kitchen.
 9. Test all four rotations and verify the pawn stands at the counter end.
-
-## Artwork status
-
-The building uses Graphic_Multi and expects four directional textures under 1.7/Textures/Things/Building/NutrientPasteSoupTable_*.png. These are pending generation because the connected OpenArt workspace currently has no generation credits available.
