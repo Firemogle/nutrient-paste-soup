@@ -28,8 +28,8 @@
     <designationCategory>Production</designationCategory>
     <pathCost>50</pathCost>
     <hasInteractionCell>true</hasInteractionCell>
-    <!-- The +X component selects the counter end of the 2x1 footprint. -->
-    <interactionCellOffset>(1,0,-1)</interactionCellOffset>
+    <!-- The counter is the +X cell of the 2x1 footprint; the tap is at -X. -->
+    <interactionCellOffset>(1,0,0)</interactionCellOffset>
     <interactionCellIcon>DiningChair</interactionCellIcon>
     <surfaceType>Item</surfaceType>
     <inspectorTabs><li>ITab_Bills</li></inspectorTabs>
