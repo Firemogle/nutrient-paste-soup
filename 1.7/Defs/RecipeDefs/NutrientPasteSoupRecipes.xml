@@ -8,7 +8,7 @@
     <allowMixingIngredients>true</allowMixingIngredients><recipeUsers><li>NPS_NutrientPasteSoupTable</li></recipeUsers>
     <ingredients Inherit="False"/>
     <products><VCE_UncookedSoupSimple>1</VCE_UncookedSoupSimple></products>
-    <researchPrerequisite><li>VCE_SoupCooking</li></researchPrerequisite>
+    <researchPrerequisite>VCE_SoupCooking</researchPrerequisite>
   </RecipeDef>
   <RecipeDef ParentName="CookMealBase">
     <defName>NPS_PrepareFineSoup</defName>
@@ -18,8 +18,10 @@
     <allowMixingIngredients>true</allowMixingIngredients><recipeUsers><li>NPS_NutrientPasteSoupTable</li></recipeUsers>
     <ingredients Inherit="False"/>
     <products><VCE_UncookedSoupFine>1</VCE_UncookedSoupFine></products>
-    <skillRequirements><Cooking>6</Cooking></skillRequirements>
-    <researchPrerequisite><li>VCE_SoupCooking</li></researchPrerequisite>
+    <skillRequirements>
+      <li><skill>Cooking</skill><minLevel>6</minLevel></li>
+    </skillRequirements>
+    <researchPrerequisite>VCE_SoupCooking</researchPrerequisite>
   </RecipeDef>
   <RecipeDef ParentName="CookMealBase">
     <defName>NPS_PrepareLavishSoup</defName>
@@ -29,8 +31,10 @@
     <allowMixingIngredients>true</allowMixingIngredients><recipeUsers><li>NPS_NutrientPasteSoupTable</li></recipeUsers>
     <ingredients Inherit="False"/>
     <products><VCE_UncookedSoupLavish>1</VCE_UncookedSoupLavish></products>
-    <skillRequirements><Cooking>8</Cooking></skillRequirements>
-    <researchPrerequisite><li>VCE_SoupCooking</li></researchPrerequisite>
+    <skillRequirements>
+      <li><skill>Cooking</skill><minLevel>8</minLevel></li>
+    </skillRequirements>
+    <researchPrerequisite>VCE_SoupCooking</researchPrerequisite>
   </RecipeDef>
   <RecipeDef ParentName="VCE_CookGourmetMealBase">
     <defName>NPS_PrepareGourmetSoup</defName>
@@ -44,7 +48,9 @@
       <li><filter><categories><li>VCE_Condiments</li></categories></filter><count>7</count></li>
     </ingredients>
     <products><VCE_UncookedSoupGourmet>1</VCE_UncookedSoupGourmet></products>
-    <skillRequirements><Cooking>10</Cooking></skillRequirements>
-    <researchPrerequisite><li>VCE_SoupCooking</li></researchPrerequisite>
+    <skillRequirements>
+      <li><skill>Cooking</skill><minLevel>10</minLevel></li>
+    </skillRequirements>
+    <researchPrerequisite>VCE_SoupCooking</researchPrerequisite>
   </RecipeDef>
 </Defs>
