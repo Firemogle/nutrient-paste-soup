@@ -70,10 +70,10 @@ namespace NutrientPasteSoup
         }
     }
 
-    [HarmonyPatch(typeof(Bill), nameof(Bill.ShouldDoNow))]
+    [HarmonyPatch(typeof(Bill_Production), nameof(Bill_Production.ShouldDoNow))]
     internal static class Patch_Bill_ShouldDoNow
     {
-        private static void Postfix(Bill __instance, ref bool __result)
+        private static void Postfix(Bill_Production __instance, ref bool __result)
         {
             if (!__result || !SoupRecipeUtility.TryGetRequiredPaste(__instance.recipe, out float required)) return;
             PipeNet net = SoupRecipeUtility.GetPipeNet(__instance.billStack?.billGiver);
