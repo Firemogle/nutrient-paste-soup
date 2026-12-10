@@ -1,22 +1,35 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework>
+    <!-- RimWorld 1.7 runs on Waylith / .NET 10. -->
+    <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <AssemblyName>NutrientPasteSoup</AssemblyName>
     <RootNamespace>NutrientPasteSoup</RootNamespace>
     <OutputPath>../../Assemblies/</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>embedded</DebugType>
 
-    <!-- RimWorld 1.7 keeps Assembly-CSharp.dll in the game root. -->
+    <!-- Override these properties for non-standard installs or reference locations. -->
     <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\..</RimWorldDir>
-    <HarmonyAssemblyPath Condition="'$(HarmonyAssemblyPath)' == ''">$(RimWorldDir)\Mods\nutrient-paste-soup\1.7\References\0Harmony.dll</HarmonyAssemblyPath>
-    <PipeSystemPath Condition="'$(PipeSystemPath)' == ''">$(RimWorldDir)\Mods\nutrient-paste-soup\1.7\References\PipeSystem.dll</PipeSystemPath>
+    <ReferencesPath Condition="'$(ReferencesPath)' == ''">$(MSBuildThisFileDirectory)..\..\References</ReferencesPath>
+    <HarmonyAssemblyPath Condition="'$(HarmonyAssemblyPath)' == ''">$(ReferencesPath)\0Harmony.dll</HarmonyAssemblyPath>
+    <PipeSystemPath Condition="'$(PipeSystemPath)' == ''">$(ReferencesPath)\PipeSystem.dll</PipeSystemPath>
+    <VefPath Condition="'$(VefPath)' == ''">$(ReferencesPath)\VEF.dll</VefPath>
   </PropertyGroup>
 
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
       <HintPath>$(RimWorldDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)\UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldDir)\Waylith.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="0Harmony">
@@ -25,6 +38,10 @@
     </Reference>
     <Reference Include="PipeSystem">
       <HintPath>$(PipeSystemPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VEF">
+      <HintPath>$(VefPath)</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
