@@ -81,6 +81,42 @@ namespace NutrientPasteSoup
         }
     }
 
+
+    [HarmonyPatch(typeof(WorkGiver_DoBill), "TryFindBestBillIngredients")]
+    internal static class Patch_WorkGiver_DoBill_TryFindBestBillIngredients
+    {
+        private static void Postfix(
+            ref bool __result,
+            Bill bill,
+            Pawn pawn,
+            Thing billGiver,
+            List<ThingCount> chosen)
+        {
+            if (__result || bill?.recipe == null || pawn == null || billGiver == null) return;
+
+            // These three recipes intentionally have no physical ingredients:
+            // nutrient paste is supplied by the connected VNPE pipe network.
+            // Gourmet is excluded because its seven physical condiments must
+            // still pass RimWorld's normal ingredient-selection checks.
+            switch (bill.recipe.defName)
+            {
+                case "NPS_PrepareSimpleSoup":
+                case "NPS_PrepareFineSoup":
+                case "NPS_PrepareLavishSoup":
+                    break;
+                default:
+                    return;
+            }
+
+            PipeNet net = SoupRecipeUtility.GetPipeNet(billGiver as IBillGiver);
+            if (net == null || !SoupRecipeUtility.TryGetRequiredPaste(bill.recipe, out float required) || net.Stored < required)
+                return;
+
+            chosen?.Clear();
+            __result = true;
+        }
+    }
+
     [HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
     internal static class Patch_GenRecipe_MakeRecipeProducts
     {
