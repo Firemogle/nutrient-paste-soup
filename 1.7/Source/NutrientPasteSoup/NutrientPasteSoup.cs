@@ -14,6 +14,7 @@ namespace NutrientPasteSoup
         static Bootstrap()
         {
             new Harmony("Firemogle.NutrientPasteSoup").PatchAll(Assembly.GetExecutingAssembly());
+            Log.Message("[Nutrient Paste Soup] Harmony patches initialized.");
         }
     }
 
@@ -85,19 +86,19 @@ namespace NutrientPasteSoup
     [HarmonyPatch(typeof(WorkGiver_DoBill), "TryFindBestBillIngredients")]
     internal static class Patch_WorkGiver_DoBill_TryFindBestBillIngredients
     {
-        private static void Postfix(
+        // Pipe-fed recipes have no physical nutrient-paste ingredient. Bypass
+        // the vanilla ingredient search for those bills, but only when their
+        // connected VNPE network can currently supply the required amount.
+        private static bool Prefix(
             ref bool __result,
             Bill bill,
             Pawn pawn,
             Thing billGiver,
-            List<ThingCount> chosen)
+            List<ThingCount> chosen,
+            List<ThingDef> missingIngredients)
         {
-            if (__result || bill?.recipe == null || pawn == null || billGiver == null) return;
+            if (bill?.recipe == null || pawn == null || billGiver == null) return true;
 
-            // These three recipes intentionally have no physical ingredients:
-            // nutrient paste is supplied by the connected VNPE pipe network.
-            // Gourmet is excluded because its seven physical condiments must
-            // still pass RimWorld's normal ingredient-selection checks.
             switch (bill.recipe.defName)
             {
                 case "NPS_PrepareSimpleSoup":
@@ -105,15 +106,20 @@ namespace NutrientPasteSoup
                 case "NPS_PrepareLavishSoup":
                     break;
                 default:
-                    return;
+                    return true;
             }
 
             PipeNet net = SoupRecipeUtility.GetPipeNet(billGiver as IBillGiver);
             if (net == null || !SoupRecipeUtility.TryGetRequiredPaste(bill.recipe, out float required) || net.Stored < required)
-                return;
+            {
+                __result = false;
+                return false;
+            }
 
             chosen?.Clear();
+            missingIngredients?.Clear();
             __result = true;
+            return false;
         }
     }
 
