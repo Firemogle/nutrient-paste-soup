@@ -138,7 +138,7 @@ namespace NutrientPasteSoup
             Pawn pawn,
             Thing billGiver,
             List<ThingCount> chosen,
-            List<ThingDef> missingIngredients)
+            List<IngredientCount> missingIngredients)
         {
             if (bill?.recipe == null || pawn == null || billGiver == null) return true;
 
