@@ -13,13 +13,49 @@ namespace NutrientPasteSoup
     {
         static Bootstrap()
         {
-            new Harmony("Firemogle.NutrientPasteSoup").PatchAll(Assembly.GetExecutingAssembly());
-            Log.Message("[Nutrient Paste Soup] Harmony patches initialized.");
+            try
+            {
+                var harmony = new Harmony("Firemogle.NutrientPasteSoup");
+                harmony.PatchAll(Assembly.GetExecutingAssembly());
+                Log.Message("[Nutrient Paste Soup] Bootstrap loaded; Harmony PatchAll completed.");
+
+                LogPatchStatus(AccessTools.Method(typeof(Bill_Production), nameof(Bill_Production.ShouldDoNow)), "Bill_Production.ShouldDoNow");
+                LogPatchStatus(AccessTools.Method(typeof(WorkGiver_DoBill), "TryFindBestBillIngredients"), "WorkGiver_DoBill.TryFindBestBillIngredients");
+                LogPatchStatus(AccessTools.Method(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts)), "GenRecipe.MakeRecipeProducts");
+            }
+            catch (System.Exception exception)
+            {
+                Log.Error("[Nutrient Paste Soup] Bootstrap or Harmony patching failed: " + exception);
+            }
+        }
+
+        private static void LogPatchStatus(MethodBase target, string label)
+        {
+            if (target == null)
+            {
+                Log.Error("[Nutrient Paste Soup] Patch target not found: " + label);
+                return;
+            }
+
+            var info = Harmony.GetPatchInfo(target);
+            int count = info == null ? 0 : info.Prefixes.Count + info.Postfixes.Count + info.Transpilers.Count + info.Finalizers.Count;
+            Log.Message("[Nutrient Paste Soup] Patch status " + label + ": " + count + " Harmony patch(es) registered.");
         }
     }
 
     internal static class SoupRecipeUtility
     {
+        private static readonly HashSet<string> DiagnosticMessages = new HashSet<string>();
+
+        internal static void LogOnce(string key, string message)
+        {
+            lock (DiagnosticMessages)
+            {
+                if (DiagnosticMessages.Add(key))
+                    Log.Message("[Nutrient Paste Soup] " + message);
+            }
+        }
+
         internal static bool TryGetRequiredPaste(RecipeDef recipe, out float amount)
         {
             amount = 0f;
@@ -76,9 +112,16 @@ namespace NutrientPasteSoup
     {
         private static void Postfix(Bill_Production __instance, ref bool __result)
         {
-            if (!__result || !SoupRecipeUtility.TryGetRequiredPaste(__instance.recipe, out float required)) return;
+            if (!SoupRecipeUtility.TryGetRequiredPaste(__instance.recipe, out float required)) return;
+
             PipeNet net = SoupRecipeUtility.GetPipeNet(__instance.billStack?.billGiver);
-            __result = net != null && net.Stored >= required;
+            bool canRun = net != null && net.Stored >= required;
+            SoupRecipeUtility.LogOnce(
+                "bill:" + __instance.recipe.defName,
+                __instance.recipe.defName + " bill eligibility override reached; pipe network " +
+                (net == null ? "not found" : "contains " + net.Stored + " paste; requires " + required) +
+                "; eligible=" + canRun + ".");
+            __result = canRun;
         }
     }
 
@@ -112,10 +155,16 @@ namespace NutrientPasteSoup
             PipeNet net = SoupRecipeUtility.GetPipeNet(billGiver as IBillGiver);
             if (net == null || !SoupRecipeUtility.TryGetRequiredPaste(bill.recipe, out float required) || net.Stored < required)
             {
+                SoupRecipeUtility.LogOnce(
+                    "ingredients:" + bill.recipe.defName,
+                    bill.recipe.defName + " ingredient-selection bypass reached but pipe network is missing or has insufficient paste.");
                 __result = false;
                 return false;
             }
 
+            SoupRecipeUtility.LogOnce(
+                "ingredients:" + bill.recipe.defName,
+                bill.recipe.defName + " ingredient-selection bypass reached; network contains " + net.Stored + " paste.");
             chosen?.Clear();
             missingIngredients?.Clear();
             __result = true;
@@ -133,6 +182,7 @@ namespace NutrientPasteSoup
             __state = null;
             if (!SoupRecipeUtility.TryGetRequiredPaste(recipeDef, out float required)) return true;
 
+            SoupRecipeUtility.LogOnce("products:" + recipeDef.defName, recipeDef.defName + " product-generation patch reached.");
             PipeNet net = SoupRecipeUtility.GetPipeNet(billGiver);
             if (net == null || net.Stored < required)
             {
