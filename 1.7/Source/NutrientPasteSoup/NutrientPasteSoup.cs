@@ -121,7 +121,10 @@ namespace NutrientPasteSoup
                 __instance.recipe.defName + " bill eligibility override reached; pipe network " +
                 (net == null ? "not found" : "contains " + net.Stored + " paste; requires " + required) +
                 "; eligible=" + canRun + ".");
-            __result = canRun;
+            // Preserve RimWorld's repeat-mode, remaining-count, target-count,
+            // pause and suspension decisions. The pipe network is an additional
+            // requirement, not a reason to reactivate a completed or paused bill.
+            __result = __result && canRun;
         }
     }
 
