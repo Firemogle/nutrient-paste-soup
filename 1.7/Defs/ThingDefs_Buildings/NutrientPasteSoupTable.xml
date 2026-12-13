@@ -3,7 +3,7 @@
   <ThingDef ParentName="BenchBase">
     <defName>NPS_NutrientPasteSoupTable</defName>
     <label>nutrient paste soup station</label>
-    <description>A compact soup-preparation station with a nutrient-paste tap and a small counter. It draws paste directly from a connected nutrient paste pipe network.</description>
+    <description>A compact soup-preparation station with an integrated cooktop, prep surface, and nutrient-paste spigot. It draws paste directly from a connected nutrient paste pipe network.</description>
     <thingClass>Building_WorkTable</thingClass>
     <graphicData>
       <texPath>Things/Building/NutrientPasteSoupTable</texPath>
@@ -27,8 +27,8 @@
     <designationCategory>Production</designationCategory>
     <pathCost>50</pathCost>
     <hasInteractionCell>true</hasInteractionCell>
-    <!-- The counter is the +X cell of the 2x1 footprint; the interaction cell is immediately beyond it at +2X. -->
-    <interactionCellOffset>(2,0,0)</interactionCellOffset>
+    <!-- Match the Gravship Expanded compact stove: pawn works from the south side of the right-hand tile. -->
+    <interactionCellOffset>(1,0,-1)</interactionCellOffset>
     <interactionCellIcon>DiningChair</interactionCellIcon>
     <surfaceType>Item</surfaceType>
     <inspectorTabs><li>ITab_Bills</li></inspectorTabs>
